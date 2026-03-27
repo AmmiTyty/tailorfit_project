@@ -1,0 +1,56 @@
+﻿@model tailorfit.Models.Product
+
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">➕ Add New Product</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <!-- IMPORTANT: enctype -->
+            <form asp-action="Create" enctype="multipart/form-data">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <!-- NAME -->
+                <div class="mb-3">
+                    <label class="form-label">Product Name</label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control"></textarea>
+                </div>
+
+                <!-- PRICE -->
+                <div class="mb-3">
+                    <label class="form-label">Price (₦)</label>
+                    <input asp-for="Price" class="form-control" />
+                </div>
+
+                <!-- IMAGE UPLOAD -->
+                <div class="mb-3">
+                    <label class="form-label">Upload Image</label>
+                    <input type="file" name="imageFile" class="form-control" />
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Product
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

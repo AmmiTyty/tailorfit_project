@@ -1,0 +1,78 @@
+﻿@model IEnumerable<tailorfit.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+    var role = Context.Session.GetString("UserRole");
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">🛍️ Our Fashion Collection</h2>
+
+    @if (role == "Tailor" || role == "Admin")
+    {
+        <div class="text-end mb-3">
+            <a class="btn btn-success" asp-action="Create">+ Add New Product</a>
+        </div>
+    }
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-lg border-0 h-100">
+
+                    <!-- IMAGE FIX -->
+                    <div style="height:250px; overflow:hidden;">
+                        <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/Images/default.png" : item.ImageUrl)"
+                             style="width:100%; height:100%; object-fit:cover;" />
+                    </div>
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">@item.Name</h5>
+                        <p class="card-text text-muted">@item.Description</p>
+                        <h6 class="text-success fw-bold">₦@item.Price</h6>
+                    </div>
+
+                    <div class="card-footer text-center bg-white border-0">
+
+                        <!-- BUYER -->
+                        @if (role == "Buyer")
+                        {
+                            <a class="btn btn-primary btn-sm"
+                                   asp-controller="Cart"
+                                   asp-action="AddToCart"
+                                   asp-route-id="@item.Id">
+                                Add to Cart
+                            </a>
+                        }
+
+                        <!-- TAILOR / ADMIN -->
+                        @if (role == "Tailor" || role == "Admin")
+                        {
+                            <a class="btn btn-warning btn-sm"
+                                   asp-action="Edit"
+                                   asp-route-id="@item.Id">
+                                Edit
+                            </a>
+
+                            <a class="btn btn-danger btn-sm"
+                                   asp-action="Delete"
+                                   asp-route-id="@item.Id">
+                                Delete
+                            </a>
+                        }
+
+                        <a class="btn btn-outline-dark btn-sm"
+                               asp-action="Details"
+                               asp-route-id="@item.Id">
+                            View
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

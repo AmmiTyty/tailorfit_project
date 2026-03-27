@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Order Successful";
+}
+
+<div class="container mt-5 text-center">
+
+    <h2 class="text-success">✅ Order Placed Successfully!</h2>
+
+    <p class="mt-3">
+        Your order has been received and is being processed.
+    </p>
+
+    <hr />
+
+    <p><strong>Shipping Address:</strong> @ViewBag.Address</p>
+    <p><strong>Payment Method:</strong> @ViewBag.PaymentMethod</p>
+
+    <a href="/" class="btn btn-primary mt-3">
+        Back to Home
+    </a>
+
+</div>

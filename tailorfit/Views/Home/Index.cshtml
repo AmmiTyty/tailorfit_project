@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    var role = Context.Session.GetString("UserRole");
+    var email = Context.Session.GetString("UserEmail");
+}
+
+<div class="container text-center mt-5">
+
+    <h1 class="mb-3">Welcome to TailorFit 👗</h1>
+
+    @if (email != null)
+    {
+        <!-- ✅ USER IS LOGGED IN -->
+        <p class="lead">Welcome back, @email 👋</p>
+
+        <a class="btn btn-dark m-2" asp-controller="Product" asp-action="Index">
+            Browse Products
+        </a>
+
+        <a class="btn btn-success m-2" asp-controller="Cart" asp-action="Index">
+            View Cart
+        </a>
+
+        <a class="btn btn-danger m-2" asp-controller="Account" asp-action="Logout">
+            Logout
+        </a>
+    }
+    else
+    {
+        <!-- ❌ USER NOT LOGGED IN -->
+        <p class="lead">Your Fashion Marketplace for Tailors & Buyers</p>
+
+        <a class="btn btn-primary m-2" asp-controller="Account" asp-action="Login">
+            Login
+        </a>
+
+        <a class="btn btn-outline-dark m-2" asp-controller="Account" asp-action="Register">
+            Create Account
+        </a>
+    }
+
+</div>
